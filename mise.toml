@@ -1,0 +1,29 @@
+[env]
+_.file = ".env"
+
+[tools."github:simulot/immich-go"]
+version = "v0.28.0"
+
+[tools."github:simulot/immich-go".platforms]
+macos-arm64 = { "asset_pattern" = "immich-go_Darwin_arm64.tar.gz", checksum = "sha256:8d01cd3dd01b9962b6b3d764d26d51f281976557120e166c40d3fd99293bc8b0" }
+
+[tasks.start]
+run = "docker compose up -d"
+
+[tasks.stop]
+run = "docker compose stop"
+
+[tasks.logs]
+run = "docker compose logs -f"
+
+[tasks.destroy]
+run = "docker compose down -v"
+confirm = "true"
+
+[tasks.open]
+run = "open http://localhost:2283"
+description = "Open Immich in the default web browser"
+
+[tasks.import]
+run = 'immich-go upload from-google-photos --server=http://localhost:2283 --api-key=$IMMICH_API_KEY --concurrent-uploads 4 --on-server-errors continue {{arg(name="takeout_zip_file", var=false)}}'
+description = "Import photos from Google Photos Takeout zip file"
